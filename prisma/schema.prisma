@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Toilet {
+  id          String   @id @default(cuid())
+  name        String
+  state       String   // e.g. "Karnataka", "Tamil Nadu"
+  city        String   // e.g. "Bengaluru", "Chennai"
+  area        String   // e.g. "MG Road", "T. Nagar"
+  address     String
+  type        String   // "free" or "paid"
+  lat         Float
+  lng         Float
+  openTime    String   // e.g. "06:00"
+  closeTime   String   // e.g. "22:00"
+  isOpen      Boolean  @default(true)
+  rating      Float    @default(3.5)
+  facilities  String   // JSON array stored as string
+  contact     String?
+  description String?
+  image       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
